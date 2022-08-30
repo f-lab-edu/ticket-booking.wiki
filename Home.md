@@ -1,1 +1,2 @@
-Welcome to the ticket-booking wiki!
+ticket-booking은 인터파크, 멜론 티켓과 같은 티켓 예매 서비스를 개발하는 프로젝트입니다.
+- 콘서트 티켓 예매 상황을 가정합니다.
