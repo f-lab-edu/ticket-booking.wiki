@@ -57,6 +57,8 @@
   - 토큰 유효 여부 validation
 - OAuth 토큰 유효성 검사
   - 로직 자체는 Third party Autorization Server에서 진행하며, ticket-booking 서버는 검증 요청만 한다
+- Refreshing access_token
+  - 유효한 refresh_token을 이용하여 새로운 access_token을 발급받는다
 - logout
   - 사용자의 is_out 상태 변경
   - 로그아웃시 받은 access_token은 blacklist 등록
@@ -69,6 +71,27 @@
     ```json
     {
 	"Authorization": "Bearer" + $access_token
+	"Content-Type": "application/json"
+	"Accept": "application/json"
+    }
+    ```
+  - `Parameter`
+    ```jsx
+    없음
+    ```
+  - `Response Body`
+    ```json
+    {
+        "data": {
+            "access_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpYXQ..."
+        }
+    }
+    ```
+- `api/v1/auth/refresh [GET]`
+  - `Header`
+    ```json
+    {
+	"Authorization": "Bearer" + $refresh_token
 	"Content-Type": "application/json"
 	"Accept": "application/json"
     }
